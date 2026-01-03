@@ -1,0 +1,169 @@
+/**
+ * Dashboard Page Styles - Enhanced
+ */
+
+.dashboard-container {
+    padding: 24px;
+    max-width: 1440px;
+    margin: 0 auto;
+    min-height: calc(100vh - 64px);
+    background: #f5f7fa;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e8e8e8;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+/* KPI Cards */
+.kpi-card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.kpi-icon {
+    font-size: 24px;
+}
+
+.kpi-trend {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* AI Pulse Card */
+.ai-pulse-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 16px;
+    min-height: 300px;
+}
+
+.ai-pulse-card .ant-card-body {
+    padding: 24px;
+}
+
+.ai-pulse-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ai-icon {
+    font-size: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.ai-content {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.ai-content p {
+    color: white !important;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ai-footer {
+    text-align: right;
+}
+
+/* Department Card */
+.dept-card {
+    border-radius: 12px;
+    height: 100%;
+}
+
+.dept-item {
+    margin-bottom: 16px;
+}
+
+.dept-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Alerts */
+.alerts-section {
+    margin-bottom: 24px;
+}
+
+/* KPI Grid */
+.kpi-grid {
+    margin-bottom: 0;
+}
+
+/* Quick Actions */
+.quick-action-btn {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    background: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-action-btn:hover {
+    border-color: #667eea;
+    background: #f0f5ff;
+    transform: translateY(-2px);
+}
+
+.quick-action-btn.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.quick-action-btn.primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 16px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .quick-action-btn {
+        margin-bottom: 8px;
+    }
+}

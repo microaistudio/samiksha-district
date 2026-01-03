@@ -1,0 +1,20 @@
+/**
+ * Alert Banner Styles
+ */
+
+.alert-banner-container {
+    margin-bottom: 20px;
+}
+
+.alert-message {
+    display: flex;
+    align-items: center;
+}
+
+.alert-title {
+    font-weight: 600;
+}
+
+.ant-alert {
+    border-radius: 8px;
+}

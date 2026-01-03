@@ -1,0 +1,73 @@
+/**
+ * KPI Tile Styles
+ */
+
+.kpi-tile {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.kpi-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.kpi-tile-normal {
+  border-left-color: #52c41a;
+}
+
+.kpi-tile-warning {
+  border-left-color: #faad14;
+  background: linear-gradient(135deg, #fffbe6 0%, #fff 100%);
+}
+
+.kpi-tile-critical {
+  border-left-color: #ff4d4f;
+  background: linear-gradient(135deg, #fff2f0 0%, #fff 100%);
+}
+
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.kpi-title {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.kpi-status-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.kpi-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.kpi-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.trend-value {
+  margin-left: 2px;
+}
+
+.kpi-updated {
+  font-size: 12px;
+  color: #999;
+}
