@@ -1,9 +1,9 @@
 /**
- * Samiksha Dashboard - Dashboard Page (Fixed Static Version with Inline Styles)
- * Guaranteed to render
+ * Samiksha Dashboard - Dashboard Page
+ * Enhanced with Data Sources Panel and source badges
  */
-import { useState, useEffect } from 'react';
-import { Row, Col, Typography, Card, Tag, Alert, Statistic, Progress } from 'antd';
+import { useState } from 'react';
+import { Row, Col, Typography, Card, Tag, Alert, Statistic, Progress, Collapse, Tooltip } from 'antd';
 import {
     ReloadOutlined,
     ArrowUpOutlined,
@@ -14,21 +14,32 @@ import {
     CloudOutlined,
     HeartOutlined,
     FileTextOutlined,
-    CarOutlined
+    CarOutlined,
+    ApiOutlined,
+    CloudDownloadOutlined,
+    FileExcelOutlined
 } from '@ant-design/icons';
+import DataSourcesPanel from '../components/DataSourcesPanel';
 
 const { Title, Text, Paragraph } = Typography;
 
-// DATA CONSTANTS (Same as before)
+// Data source types with visual indicators
+const SOURCE_TYPES = {
+    api: { icon: <ApiOutlined />, color: '#52c41a', label: 'API', tooltip: 'Near Real-Time API' },
+    scraping: { icon: <CloudDownloadOutlined />, color: '#faad14', label: 'Scraped', tooltip: 'Web Scraping (Hourly)' },
+    excel: { icon: <FileExcelOutlined />, color: '#1890ff', label: 'Manual', tooltip: 'Excel Upload' }
+};
+
+// DATA CONSTANTS with source type
 const MOCK_KPIS = [
-    { code: 'grievances_open', title: 'Open Grievances', value: 67, unit: '', trend: 'down', trend_value: -8, status: 'normal', icon: <FileTextOutlined /> },
-    { code: 'grievances_resolved', title: 'Resolved Today', value: 23, unit: '', trend: 'up', trend_value: 15, status: 'normal', icon: <CheckCircleOutlined /> },
-    { code: 'sla_breach', title: 'SLA Breached', value: 5, unit: '', trend: 'down', trend_value: -20, status: 'warning', icon: <ExclamationCircleOutlined /> },
-    { code: 'opd_today', title: 'OPD Visits Today', value: 1247, unit: 'patients', trend: 'stable', trend_value: 2, status: 'normal', icon: <HeartOutlined /> },
-    { code: 'bed_occupancy', title: 'Bed Occupancy', value: 72, unit: '%', trend: 'up', trend_value: 5, status: 'normal', icon: <HeartOutlined /> },
-    { code: 'rainfall', title: 'Rainfall Today', value: 12.5, unit: 'mm', trend: 'stable', trend_value: 0, status: 'normal', icon: <CloudOutlined /> },
-    { code: 'temperature', title: 'Temperature', value: 14, unit: '°C', trend: 'stable', trend_value: 0, status: 'normal', icon: <CloudOutlined /> },
-    { code: 'road_closures', title: 'Road Closures', value: 1, unit: 'routes', trend: 'down', trend_value: -50, status: 'warning', icon: <CarOutlined /> },
+    { code: 'grievances_open', title: 'Open Grievances', value: 67, unit: '', trend: 'down', trend_value: -8, status: 'normal', icon: <FileTextOutlined />, source: 'api' },
+    { code: 'grievances_resolved', title: 'Resolved Today', value: 23, unit: '', trend: 'up', trend_value: 15, status: 'normal', icon: <CheckCircleOutlined />, source: 'api' },
+    { code: 'sla_breach', title: 'SLA Breached', value: 5, unit: '', trend: 'down', trend_value: -20, status: 'warning', icon: <ExclamationCircleOutlined />, source: 'api' },
+    { code: 'opd_today', title: 'OPD Visits Today', value: 1247, unit: 'patients', trend: 'stable', trend_value: 2, status: 'normal', icon: <HeartOutlined />, source: 'scraping' },
+    { code: 'bed_occupancy', title: 'Bed Occupancy', value: 72, unit: '%', trend: 'up', trend_value: 5, status: 'normal', icon: <HeartOutlined />, source: 'excel' },
+    { code: 'rainfall', title: 'Rainfall Today', value: 12.5, unit: 'mm', trend: 'stable', trend_value: 0, status: 'normal', icon: <CloudOutlined />, source: 'api' },
+    { code: 'temperature', title: 'Temperature', value: 14, unit: '°C', trend: 'stable', trend_value: 0, status: 'normal', icon: <CloudOutlined />, source: 'api' },
+    { code: 'road_closures', title: 'Road Closures', value: 1, unit: 'routes', trend: 'down', trend_value: -50, status: 'warning', icon: <CarOutlined />, source: 'excel' },
 ];
 
 const MOCK_ALERTS = [
@@ -63,7 +74,16 @@ function KPICard({ kpi }) {
         >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <span style={{ fontSize: '24px', color: statusColors[kpi.status] }}>{kpi.icon}</span>
-                <Tag color={statusColors[kpi.status]}>{kpi.status}</Tag>
+                <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                    {kpi.source && (
+                        <Tooltip title={SOURCE_TYPES[kpi.source].tooltip}>
+                            <Tag color={SOURCE_TYPES[kpi.source].color} style={{ fontSize: 10, padding: '0 4px' }}>
+                                {SOURCE_TYPES[kpi.source].icon}
+                            </Tag>
+                        </Tooltip>
+                    )}
+                    <Tag color={statusColors[kpi.status]}>{kpi.status}</Tag>
+                </div>
             </div>
             <Statistic
                 title={kpi.title}
@@ -151,6 +171,17 @@ export default function Dashboard() {
                     />
                 ))}
             </div>
+
+            {/* Data Sources Panel */}
+            <Collapse
+                ghost
+                items={[{
+                    key: '1',
+                    label: <Text strong>📡 Data Integration Sources</Text>,
+                    children: <DataSourcesPanel />
+                }]}
+                style={{ marginBottom: 24, background: 'white', borderRadius: 12 }}
+            />
 
             {/* KPI Grid */}
             <Row gutter={[16, 16]}>

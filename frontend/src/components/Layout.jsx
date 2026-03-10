@@ -1,8 +1,8 @@
 /**
  * Samiksha Dashboard - App Layout (Standard Ant Design Structure)
- * Fixed Sider/Content Flex Issue
+ * Updated with Architecture and CMO Portal links
  */
-import { Layout, Menu, Typography, Avatar, Dropdown, Button } from 'antd';
+import { Layout, Menu, Typography, Avatar, Dropdown, Button, Tag } from 'antd';
 import {
     DashboardOutlined,
     AlertOutlined,
@@ -16,6 +16,8 @@ import {
     LogoutOutlined,
     EnvironmentOutlined,
     ReadOutlined,
+    GlobalOutlined,
+    ApartmentOutlined,
 } from '@ant-design/icons';
 import { useState } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
@@ -29,15 +31,26 @@ const { Header, Sider, Content } = Layout;
 const { Text } = Typography;
 
 const menuItems = [
-    { key: '/', icon: <DashboardOutlined />, label: 'Dashboard' },
-    { key: '/education', icon: <ReadOutlined />, label: 'Education' },
-    { key: '/grievances', icon: <AlertOutlined />, label: 'Grievances' },
-    { key: '/health', icon: <HeartOutlined />, label: 'Health' },
-    { key: '/weather', icon: <CloudOutlined />, label: 'Weather' },
-    { key: '/map', icon: <EnvironmentOutlined />, label: 'Map View' },
+    { key: '/', icon: <DashboardOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Dashboard</span> },
+    { key: '/education', icon: <ReadOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Education</span> },
+    { key: '/grievances', icon: <AlertOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Grievances</span> },
+    { key: '/health', icon: <HeartOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Health</span> },
+    { key: '/weather', icon: <CloudOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Weather</span> },
+    { key: '/map', icon: <EnvironmentOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Map View</span> },
     { type: 'divider' },
-    { key: '/upload', icon: <UploadOutlined />, label: 'Upload Data' },
-    { key: '/reports', icon: <FileTextOutlined />, label: 'Reports' },
+    { key: '/upload', icon: <UploadOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Upload Data</span> },
+    { key: '/reports', icon: <FileTextOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Reports</span> },
+    { key: '/architecture', icon: <ApartmentOutlined style={{ fontSize: 18 }} />, label: <span style={{ fontSize: 15, fontWeight: 500 }}>Architecture</span> },
+    { type: 'divider' },
+    {
+        key: '/cmo',
+        icon: <GlobalOutlined style={{ fontSize: 18, color: '#faad14' }} />,
+        label: (
+            <span style={{ fontSize: 15, fontWeight: 500 }}>
+                CMO Portal <Tag color="orange" style={{ marginLeft: 6, fontSize: 10, padding: '0 4px' }}>🚀 ROADMAP</Tag>
+            </span>
+        )
+    },
 ];
 
 export default function AppLayout() {
@@ -75,7 +88,12 @@ export default function AppLayout() {
                 collapsedWidth={80}
                 style={{
                     background: '#1a1a2e',
-                    borderRight: '1px solid #eee'
+                    borderRight: '1px solid #eee',
+                    height: '100vh',
+                    position: 'sticky',
+                    top: 0,
+                    left: 0,
+                    zIndex: 10
                 }}
             >
                 <div style={{ height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', background: 'rgba(255,255,255,0.05)' }}>

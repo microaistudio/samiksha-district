@@ -1,5 +1,6 @@
 /**
  * Samiksha Dashboard - Main App Entry
+ * Updated with CMO Portal and Solution Architecture routes
  */
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ConfigProvider, App as AntdApp } from 'antd';
@@ -14,6 +15,12 @@ import Weather from './pages/Weather';
 import MapView from './pages/MapView';
 import UploadData from './pages/UploadData';
 import Reports from './pages/Reports';
+import SolutionArchitecture from './pages/SolutionArchitecture';
+// CMO Portal imports
+import CMOLayout from './components/cmo/CMOLayout';
+import CMODashboard from './pages/cmo/CMODashboard';
+import DistrictComparison from './pages/cmo/DistrictComparison';
+import StateAlerts from './pages/cmo/StateAlerts';
 import './App.css';
 
 // Protected Route wrapper
@@ -53,6 +60,7 @@ function AppRoutes() {
         }
       />
 
+      {/* District Dashboard (DC View) */}
       <Route
         path="/"
         element={
@@ -69,6 +77,23 @@ function AppRoutes() {
         <Route path="map" element={<MapView />} />
         <Route path="upload" element={<UploadData />} />
         <Route path="reports" element={<Reports />} />
+        <Route path="architecture" element={<SolutionArchitecture />} />
+      </Route>
+
+      {/* CMO Portal (State Level View) */}
+      <Route
+        path="/cmo"
+        element={
+          <ProtectedRoute>
+            <CMOLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<CMODashboard />} />
+        <Route path="comparison" element={<DistrictComparison />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="architecture" element={<SolutionArchitecture />} />
+        <Route path="alerts" element={<StateAlerts />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
@@ -89,3 +114,4 @@ export default function App() {
     </ConfigProvider>
   );
 }
+
